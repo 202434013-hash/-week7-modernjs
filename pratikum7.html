@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modern Interactive Landing Page</title>
+
+  <!-- Link ke file CSS -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <!-- AOS CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1>Modern Interactive Page</h1>
+    <p>Powered by JavaScript Libraries</p>
+  </header>
+
+  <!-- HERO SECTION (Swiper.js) -->
+  <section class="hero">
+    <div class="swiper mySwiper">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide"><img src="images/hero1.jpg" alt="Hero 1"></div>
+        <div class="swiper-slide"><img src="images/hero2.jpg" alt="Hero 2"></div>
+        <div class="swiper-slide"><img src="images/hero3.jpg" alt="Hero 3"></div>
+      </div>
+      <!-- Navigasi Swiper -->
+      <div class="swiper-pagination"></div>
+      <div class="swiper-button-next"></div>
+      <div class="swiper-button-prev"></div>
+    </div>
+  </section>
+
+  <!-- FEATURES SECTION (VanillaTilt + AOS) -->
+  <section class="features">
+    <div class="card" data-tilt data-aos="fade-up">
+      <h3>Fast Development</h3>
+      <p>Use libraries to save time and deliver better designs and Optimized for speed and performance.</p>
+    </div>
+    <div class="card" data-tilt data-aos="fade-up" data-aos-delay="100">
+      <h3>Responsive Design</h3>
+      <p>Layout that works Beautifully and Looks good on all Devices.</p>
+    </div>
+    <div class="card" data-tilt data-aos="fade-up" data-aos-delay="200">
+      <h3>Interactive UI</h3>
+      <p>Engaging experience with animations and effects and Enhanced with JavaScript libraries.</p>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION (AOS.js) -->
+  <section class="about" data-aos="fade-right">
+    <h2>About This Project</h2>
+    <p>
+      This project demonstrates how combining simple JavaScript libraries
+      can create a professional, interactive landing page — without using any frameworks.
+    </p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>©  2025 Week 7 Project | Built by Maria Vitriani</p>
+  </footer>
+
+  <!-- JS LIBRARIES -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.7.2/dist/vanilla-tilt.min.js"></script>
+
+  <!-- SCRIPT UTAMA -->
+  <script>
+    // Inisialisasi Swiper.js (slider gambar)
+    const swiper = new Swiper(".mySwiper", {
+      loop: true,
+      pagination: { el: ".swiper-pagination", clickable: true },
+      navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" },
+      autoplay: { delay: 2500 },
+    });
+
+    // Inisialisasi AOS.js (animasi scroll)
+    AOS.init({ duration: 1000 });
+
+    // Inisialisasi VanillaTilt.js (efek miring pada kartu)
+    VanillaTilt.init(document.querySelectorAll(".card"), {
+      max: 15,
+      speed: 300
+    });
+  </script>
+</body>
+</html>
